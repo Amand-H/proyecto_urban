@@ -1,0 +1,72 @@
+// dishIngredient.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todos los registros de dish_ingredients
+GET {{baseUrl}}/api/dish-ingredients/public
+
+### Obtener un registro de dish_ingredient por ID
+GET {{baseUrl}}/api/dish-ingredients/public/1
+
+### Crear una nueva relación entre plato e ingrediente
+POST {{baseUrl}}/api/dish-ingredients/public
+Content-Type: application/json
+
+{
+  "dishId": 1,
+  "ingredientId": 3,
+  "quantity": 2.5
+}
+
+### Actualizar un registro de dish_ingredient
+PATCH {{baseUrl}}/api/dish-ingredients/public/1
+Content-Type: application/json
+
+{
+  "dishId": 1,
+  "ingredientId": 3,
+  "quantity": 3.0
+}
+
+### Eliminar un registro de dish_ingredient físicamente
+DELETE {{baseUrl}}/api/dish-ingredients/public/1
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todos los registros de dish_ingredients (CON token)
+GET {{baseUrl}}/api/dish-ingredients
+Authorization: Bearer {{token}}
+
+### Obtener un registro por ID (CON token)
+GET {{baseUrl}}/api/dish-ingredients/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo registro (CON token)
+POST {{baseUrl}}/api/dish-ingredients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dishId": 1,
+  "ingredientId": 3,
+  "quantity": 2.5
+}
+
+### Actualizar un registro (CON token)
+PATCH {{baseUrl}}/api/dish-ingredients/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dishId": 1,
+  "ingredientId": 3,
+  "quantity": 3.0
+}
+
+### Eliminar un registro físicamente (CON token)
+DELETE {{baseUrl}}/api/dish-ingredients/1
+Authorization: Bearer {{token}}

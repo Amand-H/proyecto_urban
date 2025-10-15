@@ -1,0 +1,83 @@
+// promotion.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDc2OTI5LCJleHAiOjE3NjA0Nzc1Mjl9.AojbctaalVseMpd-O50DErlXTcAyG0p9Vouve5Y1oX8
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todas las promociones
+GET {{baseUrl}}/api/promotions/public
+
+### Obtener una promoción por ID
+GET {{baseUrl}}/api/promotions/public/1
+
+### Crear una nueva promoción
+POST {{baseUrl}}/api/promotions/public
+Content-Type: application/json
+
+{
+  "name": "Combo Familiar",
+  "description": "Incluye 2 platos principales y 2 bebidas con descuento",
+  "discount": 20,
+  "status": "ACTIVE"
+}
+
+### Actualizar una promoción
+PATCH {{baseUrl}}/api/promotions/public/1
+Content-Type: application/json
+
+{
+  "name": "Combo Familiar Plus",
+  "description": "Incluye 3 platos principales y 3 bebidas",
+  "discount": 25,
+  "status": "ACTIVE"
+}
+
+### Eliminar una promoción físicamente
+DELETE {{baseUrl}}/api/promotions/public/1
+
+### Eliminar una promoción lógicamente
+DELETE {{baseUrl}}/api/promotions/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todas las promociones (CON token)
+GET {{baseUrl}}/api/promotions
+Authorization: Bearer {{token}}
+
+### Obtener una promoción por ID (CON token)
+GET {{baseUrl}}/api/promotions/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva promoción (CON token)
+POST {{baseUrl}}/api/promotions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Combo Familiar",
+  "description": "Incluye 2 platos principales y 2 bebidas con descuento",
+  "discount": 20,
+  "status": "ACTIVE"
+}
+
+### Actualizar una promoción (CON token)
+PATCH {{baseUrl}}/api/promotions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Combo Familiar Plus",
+  "description": "Incluye 3 platos principales y 3 bebidas",
+  "discount": 25,
+  "status": "ACTIVE"
+}
+
+### Eliminar una promoción físicamente (CON token)
+DELETE {{baseUrl}}/api/promotions/1
+Authorization: Bearer {{token}}
+
+### Eliminar una promoción lógicamente (CON token)
+DELETE {{baseUrl}}/api/promotions/1/logic
+Authorization: Bearer {{token}}

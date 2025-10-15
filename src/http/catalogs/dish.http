@@ -1,0 +1,87 @@
+// dish.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwMjMwMTE1LCJleHAiOjE3NjAyMzA3MTV9.KMFjk6Suaw7c6Sv4TMUoVJU5AB7fYQ7TCqEMlqGTNFc
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todos los platos
+GET {{baseUrl}}/api/dishes/public
+
+### Obtener plato por ID
+GET {{baseUrl}}/api/dishes/public/1
+
+### Crear un nuevo plato
+POST {{baseUrl}}/api/dishes/public
+Content-Type: application/json
+
+{
+  "name": "Hamburguesa Doble",
+  "description": "Carne doble con queso cheddar y tocineta",
+  "price": 25000,
+  "categoryId": 1,
+  "status": "ACTIVE"
+}
+
+### Actualizar un plato
+PATCH {{baseUrl}}/api/dishes/public/1
+Content-Type: application/json
+
+{
+  "name": "Pizza Hawaiana",
+  "description": "Pizza con piña, jamón y queso mozzarella",
+  "price": 32000,
+  "categoryId": 2,
+  "status": "ACTIVE"
+}
+
+### Eliminar un plato físicamente
+DELETE {{baseUrl}}/api/dishes/public/1
+
+### Eliminar un plato lógicamente
+DELETE {{baseUrl}}/api/dishes/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todos los platos (CON token)
+GET {{baseUrl}}/api/dishes
+Authorization: Bearer {{token}}
+
+### Obtener plato por ID (CON token)
+GET {{baseUrl}}/api/dishes/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo plato (CON token)
+POST {{baseUrl}}/api/dishes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Hamburguesa Doble",
+  "description": "Carne doble con queso cheddar y tocineta",
+  "price": 50000,
+  "categoryId": 1,
+  "status": "ACTIVE"
+}
+
+### Actualizar un plato (CON token)
+PATCH {{baseUrl}}/api/dishes/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Pizza Hawaiana",
+  "description": "Pizza con piña, jamón y queso mozzarella",
+  "price": 32000,
+  "categoryId": 2,
+  "status": "ACTIVE"
+}
+
+### Eliminar un plato físicamente (CON token)
+DELETE {{baseUrl}}/api/dishes/1
+Authorization: Bearer {{token}}
+
+### Eliminar un plato lógicamente (CON token)
+DELETE {{baseUrl}}/api/dishes/1/logic
+Authorization: Bearer {{token}}

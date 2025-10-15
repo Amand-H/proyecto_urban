@@ -1,0 +1,79 @@
+// table.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDc2OTI5LCJleHAiOjE3NjA0Nzc1Mjl9.AojbctaalVseMpd-O50DErlXTcAyG0p9Vouve5Y1oX8
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todas las mesas
+GET {{baseUrl}}/api/tables/public
+
+### Obtener una mesa por ID
+GET {{baseUrl}}/api/tables/public/1
+
+### Crear una nueva mesa
+POST {{baseUrl}}/api/tables/public
+Content-Type: application/json
+
+{
+  "number": 10,
+  "capacity": 4,
+  "status": "ACTIVE"
+}
+
+### Actualizar una mesa
+PATCH {{baseUrl}}/api/tables/public/1
+Content-Type: application/json
+
+{
+  "number": 10,
+  "capacity": 6,
+  "status": "ACTIVE"
+}
+
+### Eliminar una mesa físicamente
+DELETE {{baseUrl}}/api/tables/public/1
+
+### Eliminar una mesa lógicamente
+DELETE {{baseUrl}}/api/tables/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todas las mesas (CON token)
+GET {{baseUrl}}/api/tables
+Authorization: Bearer {{token}}
+
+### Obtener una mesa por ID (CON token)
+GET {{baseUrl}}/api/tables/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva mesa (CON token)
+POST {{baseUrl}}/api/tables
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number": 10,
+  "capacity": 4,
+  "status": "ACTIVE"
+}
+
+### Actualizar una mesa (CON token)
+PATCH {{baseUrl}}/api/tables/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number": 10,
+  "capacity": 6,
+  "status": "ACTIVE"
+}
+
+### Eliminar una mesa físicamente (CON token)
+DELETE {{baseUrl}}/api/tables/1
+Authorization: Bearer {{token}}
+
+### Eliminar una mesa lógicamente (CON token)
+DELETE {{baseUrl}}/api/tables/1/logic
+Authorization: Bearer {{token}}

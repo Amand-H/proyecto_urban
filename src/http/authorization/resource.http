@@ -1,0 +1,803 @@
+### resource.http
+
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTMsImlhdCI6MTc2MDA2MDU1NywiZXhwIjoxNzYwMDYxMTU3fQ.l9kxHGraKffDkcOLHMmaVa12iOQKdrhZHrNnP6wb6dA
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los recursos (SIN token)
+GET {{baseUrl}}/api/resources/public
+
+### Obtener recurso por ID (SIN token)
+GET {{baseUrl}}/api/resources/public/1
+
+### Crear un nuevo recurso (SIN token)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dish-ingredients/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar un recurso (SIN token)
+PATCH {{baseUrl}}/api/resources/public/1
+Content-Type: application/json
+
+{
+  "path": "/api/clientes/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar un recurso físicamente (SIN token)
+DELETE {{baseUrl}}/api/resources/public/17
+
+### Eliminar un recurso lógicamente (SIN token)
+DELETE {{baseUrl}}/api/resources/public/2/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los recursos (CON token)
+GET {{baseUrl}}/api/resources
+Authorization: Bearer {{token}}
+
+### Obtener recurso por ID (CON token)
+GET {{baseUrl}}/api/resources/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo recurso (CON token)
+POST {{baseUrl}}/api/resources
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "path": "/api/users",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar un recurso (CON token)
+PATCH {{baseUrl}}/api/resources/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "path": "/api/users/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar un recurso físicamente (CON token)
+DELETE {{baseUrl}}/api/resources/1
+Authorization: Bearer {{token}}
+
+### Eliminar un recurso lógicamente (CON token)
+DELETE {{baseUrl}}/api/resources/1/logic
+Authorization: Bearer {{token}}
+
+
+### ==========================
+### TABLA: DISH
+### ==========================
+
+### Obtener todos los platos
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishes",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear un plato
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishes",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener plato por ID
+PATCH {{baseUrl}}/api/resources/public/3
+Content-Type: application/json
+
+{
+  "path": "/api/dishes/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar plato
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishes/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar plato (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishes/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar plato (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishes/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: DISHINGREDIENT
+### ==========================
+
+### Obtener todos los ingredientes de platos
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear ingrediente de plato
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener ingrediente de plato por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar ingrediente de plato
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar ingrediente de plato (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar ingrediente de plato (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/dishingredients/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: INGREDIENT
+### ==========================
+
+### Obtener todos los ingredientes
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear un ingrediente
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener ingrediente por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar ingrediente
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar ingrediente (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar ingrediente (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/ingredients/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: CATEGORY
+### ==========================
+
+### Obtener todas las categorías
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear una categoría
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener categoría por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar categoría
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar categoría (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar categoría (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/categories/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: TABLE
+### ==========================
+
+### Obtener todas las mesas
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear una mesa
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener mesa por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar mesa
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar mesa (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar mesa (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/tables/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: PROMOTION
+### ==========================
+
+### Obtener todas las promociones
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear una promoción
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener promoción por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar promoción
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar promoción (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar promoción (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/promotions/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: ORDER
+### ==========================
+
+### Obtener todas las órdenes
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear una orden
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener orden por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar orden
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar orden (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar orden (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orders/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: ORDERDETAIL
+### ==========================
+
+### Obtener todos los detalles de orden
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear detalle de orden
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener detalle de orden por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar detalle de orden
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar detalle de orden (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar detalle de orden (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/orderdetails/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: PAYMENT
+### ==========================
+
+### Obtener todos los pagos
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear pago
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener pago por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar pago
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar pago (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar pago (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/payments/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: DELIVERY
+### ==========================
+
+### Obtener todas las entregas
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear entrega
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener entrega por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar entrega
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar entrega (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar entrega (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/delivery/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+
+
+### ==========================
+### TABLA: DELIVERYPERSON
+### ==========================
+
+### Obtener todos los repartidores
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Crear repartidor
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Obtener repartidor por ID
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson/:id",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Actualizar repartidor
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson/:id",
+  "method": "PATCH",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar repartidor (física)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson/:id",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}
+
+### Eliminar repartidor (lógica)
+POST {{baseUrl}}/api/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/deliveryperson/:id/logic",
+  "method": "DELETE",
+  "is_active": "ACTIVE"
+}

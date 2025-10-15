@@ -1,0 +1,83 @@
+// ingredient.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todos los ingredientes
+GET {{baseUrl}}/api/ingredients/public
+
+### Obtener un ingrediente por ID
+GET {{baseUrl}}/api/ingredients/public/1
+
+### Crear un nuevo ingrediente
+POST {{baseUrl}}/api/ingredients/public
+Content-Type: application/json
+
+{
+  "name": "Tomate",
+  "stock": 50,
+  "unit": "kg",
+  "status": "ACTIVE"
+}
+
+### Actualizar un ingrediente
+PATCH {{baseUrl}}/api/ingredients/public/1
+Content-Type: application/json
+
+{
+  "name": "Tomate Cherry",
+  "stock": 40,
+  "unit": "kg",
+  "status": "ACTIVE"
+}
+
+### Eliminar un ingrediente físicamente
+DELETE {{baseUrl}}/api/ingredients/public/1
+
+### Eliminar un ingrediente lógicamente
+DELETE {{baseUrl}}/api/ingredients/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todos los ingredientes (CON token)
+GET {{baseUrl}}/api/ingredients
+Authorization: Bearer {{token}}
+
+### Obtener un ingrediente por ID (CON token)
+GET {{baseUrl}}/api/ingredients/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo ingrediente (CON token)
+POST {{baseUrl}}/api/ingredients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Tomate",
+  "stock": 50,
+  "unit": "kg",
+  "status": "ACTIVE"
+}
+
+### Actualizar un ingrediente (CON token)
+PATCH {{baseUrl}}/api/ingredients/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Tomate Cherry",
+  "stock": 40,
+  "unit": "kg",
+  "status": "ACTIVE"
+}
+
+### Eliminar un ingrediente físicamente (CON token)
+DELETE {{baseUrl}}/api/ingredients/1
+Authorization: Bearer {{token}}
+
+### Eliminar un ingrediente lógicamente (CON token)
+DELETE {{baseUrl}}/api/ingredients/1/logic
+Authorization: Bearer {{token}}

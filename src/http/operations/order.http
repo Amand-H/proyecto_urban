@@ -1,0 +1,87 @@
+// order.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDgxMjYxLCJleHAiOjE3NjA0ODE4NjF9.Kd94Ad5yyXIvUw8zenqWfEbWNxh4ssND1tYUgQkefMQ
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todos los pedidos
+GET {{baseUrl}}/api/orders/public
+
+### Obtener un pedido por ID
+GET {{baseUrl}}/api/orders/public/1
+
+### Crear un nuevo pedido
+POST {{baseUrl}}/api/orders/public
+Content-Type: application/json
+
+{
+  "date": "2025-10-11T14:30:00Z",
+  "total": 95000,
+  "tableId": 2,
+  "promotionId": 1,
+  "status": "ACTIVE"
+}
+
+### Actualizar un pedido
+PATCH {{baseUrl}}/api/orders/public/1
+Content-Type: application/json
+
+{
+  "date": "2025-10-11T15:00:00Z",
+  "total": 100000,
+  "tableId": 2,
+  "promotionId": 2,
+  "status": "ACTIVE"
+}
+
+### Eliminar un pedido físicamente
+DELETE {{baseUrl}}/api/orders/public/1
+
+### Eliminar un pedido lógicamente
+DELETE {{baseUrl}}/api/orders/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todos los pedidos (CON token)
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+
+### Obtener un pedido por ID (CON token)
+GET {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo pedido (CON token)
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2025-10-11T14:30:00Z",
+  "total": 95000,
+  "tableId": 2,
+  "promotionId": 1,
+  "status": "ACTIVE"
+}
+
+### Actualizar un pedido (CON token)
+PATCH {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2025-10-11T15:00:00Z",
+  "total": 100000,
+  "tableId": 2,
+  "promotionId": 2,
+  "status": "ACTIVE"
+}
+
+### Eliminar un pedido físicamente (CON token)
+DELETE {{baseUrl}}/api/orders/1
+Authorization: Bearer {{token}}
+
+### Eliminar un pedido lógicamente (CON token)
+DELETE {{baseUrl}}/api/orders/1/logic
+Authorization: Bearer {{token}}

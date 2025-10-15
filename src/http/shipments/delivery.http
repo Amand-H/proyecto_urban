@@ -1,0 +1,76 @@
+// delivery.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@baseUrl = http://localhost:4000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todas las entregas
+GET {{baseUrl}}/api/deliveries/public
+
+### Obtener una entrega por ID
+GET {{baseUrl}}/api/deliveries/public/1
+
+### Crear una nueva entrega
+POST {{baseUrl}}/api/deliveries/public
+Content-Type: application/json
+
+{
+  "address": "Calle 45 #18-90, Riohacha",
+  "deliveryDate": "2025-10-11",
+  "orderId": 1,
+  "deliveryPersonId": 2
+}
+
+### Actualizar una entrega existente
+PATCH {{baseUrl}}/api/deliveries/public/1
+Content-Type: application/json
+
+{
+  "address": "Carrera 10 #22-15, Riohacha",
+  "deliveryDate": "2025-10-12",
+  "orderId": 1,
+  "deliveryPersonId": 3
+}
+
+### Eliminar una entrega físicamente
+DELETE {{baseUrl}}/api/deliveries/public/1
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todas las entregas (CON token)
+GET {{baseUrl}}/api/deliveries
+Authorization: Bearer {{token}}
+
+### Obtener una entrega por ID (CON token)
+GET {{baseUrl}}/api/deliveries/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva entrega (CON token)
+POST {{baseUrl}}/api/deliveries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "address": "Calle 45 #18-90, Riohacha",
+  "deliveryDate": "2025-10-11",
+  "orderId": 1,
+  "deliveryPersonId": 2
+}
+
+### Actualizar una entrega existente (CON token)
+PATCH {{baseUrl}}/api/deliveries/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "address": "Carrera 10 #22-15, Riohacha",
+  "deliveryDate": "2025-10-12",
+  "orderId": 1,
+  "deliveryPersonId": 3
+}
+
+### Eliminar una entrega físicamente (CON token)
+DELETE {{baseUrl}}/api/deliveries/1
+Authorization: Bearer {{token}}

@@ -1,0 +1,83 @@
+// payment.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNDc2OTI5LCJleHAiOjE3NjA0Nzc1Mjl9.AojbctaalVseMpd-O50DErlXTcAyG0p9Vouve5Y1oX8
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todos los pagos
+GET {{baseUrl}}/api/payments/public
+
+### Obtener un pago por ID
+GET {{baseUrl}}/api/payments/public/1
+
+### Crear un nuevo pago
+POST {{baseUrl}}/api/payments/public
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "amount": 45000,
+  "paymentMethod": "Tarjeta de crédito",
+  "paymentDate": "2025-10-11T15:00:00Z"
+}
+
+### Actualizar un pago
+PATCH {{baseUrl}}/api/payments/public/1
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "amount": 50000,
+  "paymentMethod": "Efectivo",
+  "paymentDate": "2025-10-11T16:00:00Z"
+}
+
+### Eliminar un pago físicamente
+DELETE {{baseUrl}}/api/payments/public/1
+
+### Eliminar un pago lógicamente
+DELETE {{baseUrl}}/api/payments/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todos los pagos (CON token)
+GET {{baseUrl}}/api/payments
+Authorization: Bearer {{token}}
+
+### Obtener un pago por ID (CON token)
+GET {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo pago (CON token)
+POST {{baseUrl}}/api/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "amount": 45000,
+  "paymentMethod": "Tarjeta de crédito",
+  "paymentDate": "2025-10-11T15:00:00Z"
+}
+
+### Actualizar un pago (CON token)
+PATCH {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "amount": 50000,
+  "paymentMethod": "Efectivo",
+  "paymentDate": "2025-10-11T16:00:00Z"
+}
+
+### Eliminar un pago físicamente (CON token)
+DELETE {{baseUrl}}/api/payments/1
+Authorization: Bearer {{token}}
+
+### Eliminar un pago lógicamente (CON token)
+DELETE {{baseUrl}}/api/payments/1/logic
+Authorization: Bearer {{token}}

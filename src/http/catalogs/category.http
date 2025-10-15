@@ -1,0 +1,75 @@
+// category.http
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiaWF0IjoxNzU5OTQyNjMxLCJleHAiOjE3NTk5NDMyMzF9.EAhQ6CjPXiwsq-hbvUSn9EXKF4CXcD-Q9IYMYlcOh3k
+@baseUrl = http://localhost:3000
+
+### ================== PETICIONES PÚBLICAS ==================
+
+### Obtener todas las categorías
+GET {{baseUrl}}/api/categories/public
+
+### Obtener categoría por ID
+GET {{baseUrl}}/api/categories/public/1
+
+### Crear una nueva categoría
+POST {{baseUrl}}/api/categories/public
+Content-Type: application/json
+
+{
+  "name": "Comidas Rápidas",
+  "status": "ACTIVE"
+}
+
+### Actualizar una categoría
+PATCH {{baseUrl}}/api/categories/public/1
+Content-Type: application/json
+
+{
+  "name": "Bebidas",
+  "status": "ACTIVE"
+}
+
+### Eliminar una categoría físicamente
+DELETE {{baseUrl}}/api/categories/public/1
+
+### Eliminar una categoría lógicamente
+DELETE {{baseUrl}}/api/categories/public/1/logic
+
+### ================== PETICIONES CON AUTENTICACIÓN ==================
+
+### Obtener todas las categorías (CON token)
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+
+### Obtener categoría por ID (CON token)
+GET {{baseUrl}}/api/categories/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva categoría (CON token)
+POST {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Comidas Rápidas",
+  "status": "ACTIVE"
+}
+
+### Actualizar una categoría (CON token)
+PATCH {{baseUrl}}/api/categories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Bebidas",
+  "status": "ACTIVE"
+}
+
+### Eliminar una categoría físicamente (CON token)
+DELETE {{baseUrl}}/api/categories/1
+Authorization: Bearer {{token}}
+
+### Eliminar una categoría lógicamente (CON token)
+DELETE {{baseUrl}}/api/categories/1/logic
+Authorization: Bearer {{token}}
